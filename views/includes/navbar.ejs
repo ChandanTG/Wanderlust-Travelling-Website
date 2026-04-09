@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-md bg-body-light boarder-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-solid fa-person-walking-luggage"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link " href="/">Home</a>
+        <a class="nav-link" href="/listings">All Listings</a>
+        <% if (currentUser && currentUser.role==='admin' ) { %>
+          <a class="nav-link" href="/listings/new">Add new Listing </a>
+          <% } %>
+      </div>
+      <div class="navbar-nav ms-auto align-items-center">
+        <% if (currentUser && currentUser.role==='admin' ) { %>
+          <a class="nav-link me-3 fw-bold" style="color: maroon !important;" href="/admin/dashboard"><i
+              class="fa-solid fa-gauge me-1"></i> Dashboard</a>
+          <% } %>
+
+            <% if (!currentUser) { %>
+              <a class="btn btn-outline-dark mx-1" href="/login">Admin Login</a>
+              <a class="btn btn-maroon mx-1" href="/login">User Login</a>
+              <a class="btn btn-maroon mx-1" href="/register">Registration</a>
+              <% } else { %>
+                <div class="dropdown d-inline-block mx-1">
+                  <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-user"></i> <%= currentUser.name || currentUser.username || 'Profile' %>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="min-width: 200px;">
+                    <li><h6 class="dropdown-header text-maroon fs-6"><%= currentUser.name || currentUser.username %></h6></li>
+                    <% if(currentUser.state || currentUser.country) { %>
+                      <li><span class="dropdown-item-text text-muted small"><i class="fa-solid fa-location-dot me-1"></i> <%= currentUser.state ? currentUser.state + ', ' : '' %><%= currentUser.country || '' %></span></li>
+                    <% } %>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="/profile/edit"><i class="fa-solid fa-pen-to-square me-2"></i> Edit Profile</a></li>
+                  </ul>
+                </div>
+                <a class="btn btn-maroon mx-1" href="/logout">Logout</a>
+                <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
